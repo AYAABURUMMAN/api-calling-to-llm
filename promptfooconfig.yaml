@@ -1,0 +1,25 @@
+description: Text-to-SQL evaluation on university_db
+
+# The input of every test is the question
+prompts:
+  - "{{question}}"
+
+# Two versions of the system. Promptfoo shows them side by side.
+providers:
+  - id: file://promptfoo_provider.py
+    label: weak-prompt
+    config:
+      mode: weak
+  - id: file://promptfoo_provider.py
+    label: structured-prompt
+    config:
+      mode: structured
+
+# LATENCY: every test must finish in 30 seconds (the value is in milliseconds)
+defaultTest:
+  assert:
+    - type: latency
+      threshold: 30000
+
+# ACCURACY and GROUNDEDNESS tests are in test_cases.yaml
+tests: file://test_cases.yaml
