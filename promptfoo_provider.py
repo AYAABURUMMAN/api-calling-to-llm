@@ -1,7 +1,7 @@
-"""Lets Promptfoo call our own pipeline. One file, three modes (set in promptfooconfig.yaml):
-   weak       - plain prompt, no rules, no JSON
-   structured - structured prompt + Pydantic validation (Week 5)
-   retrieval  - structured + examples chosen by embeddings (Week 4)
+"""Lets Promptfoo call our own pipeline. One file, three modes (set in promptfooconfig.yaml)
+  1) weak  : plain prompt, no rules, no JSON
+  2) structured :structured prompt + Pydantic validation (Week 5)
+   3)retrieval  :structured + examples chosen by embeddings (Week 4)
 """
 import json
 from sql_engine import generate_plan, weak_sql

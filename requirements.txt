@@ -1,8 +1,6 @@
 requests
-pandas
 python-dotenv
 psycopg2-binary
 pydantic
 pyyaml
-numpy
 sentence-transformers

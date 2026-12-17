@@ -78,7 +78,7 @@ def weak_sql(question):
     return sql, usage.get("total_tokens", 0)
 
 
-# ---------- Step 1: question -> checked plan ----------
+#  Step 1: question -> checked plan 
 
 def generate_plan(question, examples=None, max_attempts=3):
     """Ask the LLM for JSON. If Pydantic rejects it, tell the LLM why and try again.
@@ -107,7 +107,7 @@ def generate_plan(question, examples=None, max_attempts=3):
     raise ValueError(f"no valid JSON after {max_attempts} attempts. Last error: {last_error[:200]}")
 
 
-# ---------- Step 2: run the SQL ----------
+# Step 2: run the SQL 
 
 def run_query(sql):
     """Run the SQL on university_db. Returns (column_names, rows)."""
@@ -123,7 +123,7 @@ def run_query(sql):
     return columns, rows
 
 
-# ---------- Step 3: result -> plain English ----------
+# Step 3: result -> plain English 
 
 def table_to_text(columns, rows, limit=20):
     """Turn the result into simple text so the LLM can read it."""
@@ -146,7 +146,7 @@ def result_to_answer(question, columns, rows):
     return chat(prompt)
 
 
-# ---------- Everything together ----------
+#  Everything together
 
 def answer_question(question, examples=None):
     """The full pipeline. Always returns a dict and never crashes."""
@@ -173,7 +173,7 @@ def answer_question(question, examples=None):
     return result
 
 
-# ---------- Checking if an answer is correct (Task 4 and Promptfoo) ----------
+#  Checking if an answer is correct (Task 4 and Promptfoo) 
 
 def clean_rows(rows):
     """Make results comparable: numbers rounded, everything else as text, rows sorted."""
