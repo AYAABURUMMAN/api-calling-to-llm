@@ -4,7 +4,7 @@ description: Text-to-SQL evaluation on university_db
 prompts:
   - "{{question}}"
 
-# Two versions of the system. Promptfoo shows them side by side.
+# Four versions of the system. Promptfoo shows them side by side.
 providers:
   - id: file://promptfoo_provider.py
     label: weak-prompt
@@ -14,6 +14,14 @@ providers:
     label: structured-prompt
     config:
       mode: structured
+  - id: file://promptfoo_provider.py
+    label: structured-plus-embeddings
+    config:
+      mode: retrieval
+  - id: file://promptfoo_provider.py
+    label: self-consistency
+    config:
+      mode: consistent
 
 # LATENCY: every test must finish in 30 seconds (the value is in milliseconds)
 defaultTest:
