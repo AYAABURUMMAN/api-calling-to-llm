@@ -3,10 +3,9 @@
 1. Print the JSON schema that Pydantic builds from our SQLPlan model.
 2. Try to make the API FORCE that schema, in two ways, and check the
    answer with Pydantic. If the course API does not support a way,
-   the script says so (that is also a useful result).
+   the script says so that is also a useful result.
+Run:  python task5_schema_demo.py """
 
-Run:  python task5_schema_demo.py
-"""
 import json
 
 import requests

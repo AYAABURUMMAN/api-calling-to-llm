@@ -1,7 +1,11 @@
 """The text-to-SQL pipeline.
 
-question -> prompt -> LLM answers in JSON -> Pydantic checks it (retry if bad)
-         -> run the SQL -> LLM explains the result in English
+-question
+ - prompt 
+ - LLM answers in JSON 
+ -Pydantic checks it (retry if bad)
+  - run the SQL 
+ - LLM explains the result in English
 """
 import json
 import os
@@ -25,7 +29,7 @@ DB_CONFIG = {
 }
 
 
-# ---------- The prompt ----------
+#  The prompt 
 
 def example_answer(example):
     """Write one example in the exact JSON format we want back."""
@@ -128,7 +132,7 @@ def run_query(sql):
 def table_to_text(columns, rows, limit=20):
     """Turn the result into simple text so the LLM can read it."""
     lines = [" | ".join(columns)]
-    for row in rows[:limit]:                     # only the first rows, to keep the prompt short
+    for row in rows[:limit]:      # only the first rows, to keep the prompt short
         lines.append(" | ".join(str(value) for value in row))
     if len(rows) > limit:
         lines.append(f"... ({len(rows)} rows in total, showing the first {limit})")

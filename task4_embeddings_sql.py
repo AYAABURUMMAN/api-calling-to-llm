@@ -1,11 +1,11 @@
 """Week 4 task: compare 3 ways of prompting the SAME text-to-SQL system.
 
-  weak       - short prompt, no rules, no JSON
-  structured - structured prompt + 3 fixed examples + Pydantic check
-  retrieval  - structured prompt + the 3 examples closest to the question (embeddings)
+  weak       : short prompt, no rules, no JSON
+  structured : structured prompt + 3 fixed examples + Pydantic check
+  retrieval  :structured prompt + the 3 examples closest to the question (embeddings)
 
-Run:  python task4_embeddings_sql.py
-"""
+Run:  python task4_embeddings_sql.py """
+
 import csv
 import time
 
